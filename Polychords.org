@@ -3,13 +3,18 @@
 Aggiunta la classe Polychords che calcola tutte le polychord della quad mesh.
 La funzione cicla su tutte le quad calcolando per ognuna le due polychord a cui fa riferimento.
 Si serve di due vettori per completare l'operazione:
-- counter che memorizza quante volte una quad viene attraversata
+- counter che memorizza quante volte un quad viene attraversato
 - history che memorizza il verso di attraversamento del quad corrente
-E ogni quad che non sia stato attraversato gia' due volte, calcolera' l'intera polychord direttamente con l'aiuto di QQ.
-QQ e' la relazione di adiacenza tra facce dato il suo quad e l'edge.
+E per ogni quad che non sia stato attraversato gia' due volte, calcolera' l'intera polychord direttamente con l'aiuto di QQ.
+
+QQ e' la relazione di adiacenza tra facce dato il suo quad e l'edge restituisce il quad adiacente a quel lato.
 + QQ(q, 0) 
 + QQ(q, 1) 
 + QQ(q, 2) 
 + QQ(q, 3)
-q = id del quad, [0-3] edge del quad. 
-Ritorna per ciascuno il quad adiacente all'edge specificato. 
+q = id del quad corrente, [0-3] edge del quad da analizzare. 
+
+Per trovare il verso di attraversamento giusto nel caso un quad sia stato attraversato gia' una volta, studiamo da quale lato giace il quad memorizzato in history[q corrente], e ricominciamo a calcolare la nuova polychord partendo dal'edge trovato incrementato di uno (in modulo 4).
+
+L'intera polychord poi, viene calcolata invece prendendo sempre il quad adiacente che giace ad ogni lato opposto. Per ottenerlo e' bastato incrementare il lato di due sempre in modulo 4.
+
