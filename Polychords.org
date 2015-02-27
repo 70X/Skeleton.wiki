@@ -14,7 +14,7 @@ QQ e' la relazione di adiacenza tra facce dato il suo quad e l'edge restituisce 
 + QQ(q, 3)
 q = id del quad corrente, [0-3] edge del quad da analizzare. 
 
-Per trovare il verso di attraversamento giusto nel caso un quad sia stato attraversato gia' una volta, studiamo da quale lato giace il quad memorizzato in history[q corrente], e ricominciamo a calcolare la nuova polychord partendo dal'edge trovato incrementato di uno (in modulo 4).
+Per trovare il verso di attraversamento giusto nel caso un quad sia stato attraversato gia' una volta, studiamo da quale lato giace il quad memorizzato in history[q corrente], e ricominciamo a calcolare la nuova polychord partendo dall'edge trovato incrementato di uno (in modulo 4).
 
 L'intera polychord poi, viene calcolata invece prendendo sempre il quad adiacente che giace ad ogni lato opposto. Per ottenerlo e' bastato incrementare il lato di due sempre in modulo 4.
 
